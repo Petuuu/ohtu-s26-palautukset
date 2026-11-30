@@ -25,3 +25,15 @@ class TennisGame:
         if self.player1_score < 3:
             return SCORES[self.player1_score] + "-All"
         return "Deuce"
+
+    def _get_score_when_winning(self, diff):
+        if diff == 1:
+            return f"Advantage {self.player1_name}"
+        elif diff == -1:
+            return f"Advantage {self.player2_name}"
+        elif diff >= 2:
+            return f"Win for {self.player1_name}"
+        return f"Win for {self.player2_name}"
+
+    def _get_score_when_unequal(self):
+        return "-".join([SCORES[self.player1_score], SCORES[self.player2_score]])

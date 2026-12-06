@@ -1,6 +1,7 @@
 from statistics import Statistics
 from player_reader import PlayerReader
 from query_builder import QueryBuilder
+from query_parser import parse
 
 
 def main():
@@ -9,10 +10,7 @@ def main():
     stats = Statistics(reader)
 
     query = QueryBuilder()
-    matcher = query.one_of(
-        query.plays_in("PHI").has_at_least(10, "assists").has_fewer_than(10, "goals"),
-        query.plays_in("EDM").has_at_least(50, "points"),
-    ).build()
+    matcher = parse("not team = NYR and goals >= 10")
 
     for player in stats.matches(matcher):
         print(player)

@@ -1,6 +1,6 @@
 from statistics import Statistics
 from player_reader import PlayerReader
-from matchers import All, And, Or, Not, PlaysIn, HasAtLeast, HasFewerThan
+from query_builder import QueryBuilder
 
 
 def main():
@@ -8,12 +8,13 @@ def main():
     reader = PlayerReader(url)
     stats = Statistics(reader)
 
-    matcher = And(
-        HasAtLeast(5, "goals"),
-        HasAtLeast(20, "assists"),
-        PlaysIn("PHI"),
+    query = QueryBuilder()
+    matcher = (
+        query.plays_in("NYR")
+        .has_at_least(10, "goals")
+        .has_fewer_than(20, "goals")
+        .build()
     )
-
     for player in stats.matches(matcher):
         print(player)
 

@@ -17,7 +17,12 @@ class Kayttoliittyma:
             Komento.SUMMA: self._sovelluslogiikka.plus,
             Komento.EROTUS: self._sovelluslogiikka.miinus,
             Komento.NOLLAUS: lambda _: self._sovelluslogiikka.nollaa(),
+            Komento.KUMOA: lambda _: self._kumoa(),
         }
+
+    def _kumoa(self):
+        self._sovelluslogiikka.kumoa()
+        self._kumoa_painike["state"] = constants.DISABLED
 
     def kaynnista(self):
         self._arvo_var = StringVar()
@@ -67,10 +72,8 @@ class Kayttoliittyma:
         except Exception:
             pass
 
-        if komento in self._komennot:
-            self._komennot[komento](arvo)
-
         self._kumoa_painike["state"] = constants.NORMAL
+        self._komennot[komento](arvo)
 
         if self._sovelluslogiikka.arvo() == 0:
             self._nollaus_painike["state"] = constants.DISABLED
